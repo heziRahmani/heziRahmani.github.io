@@ -1,0 +1,301 @@
+/* עמוד יצירת הקשר: אותו רקע, צבעים וכרטיסי זכוכית כמו בשאר האתר (מ-site.css) */
+#contactPage {
+  box-sizing: border-box;
+  display: grid;
+  /* ב-RTL הטור הראשון הוא הימני: הטקסט מימין והכרטיס משמאל */
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 72px);
+  flex: 1;
+  width: min(1356px, 100% - 40px);
+  margin-inline: auto;
+  padding: 36px 0 48px;
+}
+
+/* ---------- הטקסט ---------- */
+#contactAvailability {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 99px;
+  background: var(--glass);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+#contactAvailabilityDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ee39a;
+  box-shadow: 0 0 0 0 rgb(78 227 154 / 0.6);
+  /* פעימה עדינה: הנקודה הירוקה "חיה", כמו סטטוס זמין */
+  animation: contactPulse 2.2s ease-out infinite;
+}
+@keyframes contactPulse {
+  70% {
+    box-shadow: 0 0 0 9px rgb(78 227 154 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(78 227 154 / 0);
+  }
+}
+
+#contactTitle {
+  margin: 20px 0 0;
+  font-size: clamp(34px, 3.8vw, 58px);
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, var(--lilac), var(--sky) 60%, var(--lilac));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#contactSubTitle {
+  margin-top: 10px;
+  color: #fff;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+#contactBody {
+  display: grid;
+  gap: 12px;
+  max-width: 62ch;
+  margin-top: 22px;
+  color: var(--soft);
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.75;
+}
+
+/* ---------- הכרטיס ---------- */
+#contactCard {
+  padding: clamp(22px, 2.6vw, 36px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background: var(--glass);
+  box-shadow: 0 24px 60px rgb(10 10 55 / 0.35);
+}
+#ContactMeNameAndLogo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+/* הלוגו בעיגול עם מסגרת צבעונית, כמו בדף הבית */
+#ContactMeLogo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 68px;
+  aspect-ratio: 1;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(#1c2170, #1c2170) padding-box,
+    conic-gradient(var(--sky), var(--lilac), #e0497f, var(--sky)) border-box;
+}
+#ContactMeLogo img {
+  width: 58%;
+}
+#contactCardName {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: right;
+}
+#contactCardRole {
+  color: var(--sky);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+
+#contactInvitation {
+  margin: 22px 0 20px;
+  color: var(--soft);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+#contactButtons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.contactButton {
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 12px 16px;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: 14px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: start;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.contactButton:hover {
+  border-color: rgb(255 255 255 / 0.6);
+  background-color: rgb(255 255 255 / 0.12);
+}
+/* האייקון של MUI צמוד לטקסט מהצד הנכון גם ב-RTL */
+.contactButton .MuiButton-startIcon {
+  margin-inline: 0 8px;
+}
+.contactButton .MuiButton-startIcon > *:nth-of-type(1) {
+  font-size: 21px;
+}
+.contactButtonPrimary {
+  grid-column: 1 / -1;
+  justify-content: center;
+  border-color: #fff;
+  background-color: #fff;
+  color: var(--ink);
+  font-size: 17px;
+}
+.contactButtonPrimary:hover {
+  border-color: #fff;
+  background-color: #e3e6ff;
+}
+/* כפתור שהפרט שלו חסר (מוצג רק בשרת הפיתוח) */
+.contactButton.Mui-disabled {
+  border-style: dashed;
+  border-color: rgb(255 255 255 / 0.25);
+  background: none;
+  color: rgb(255 255 255 / 0.4);
+}
+
+#contactCopyEmail {
+  margin-top: 12px;
+  padding: 4px 6px;
+  color: var(--sky);
+  font-size: 14px;
+  font-weight: 700;
+}
+#contactCopyEmail .MuiButton-startIcon {
+  margin-inline: 0 6px;
+}
+#contactCopyEmail.Mui-disabled {
+  color: rgb(255 255 255 / 0.35);
+}
+
+/* שורת הסיום בסגנון הערה בקוד, כמו בכרטיס הקוד בדף הבית */
+#contactClosing {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--glass-border);
+  color: #8f98cc;
+  font-size: 15px;
+  font-weight: 600;
+}
+#contactClosing span {
+  color: #64a8ff;
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+/* ההודעה בתחתית המסך */
+.contactSnackbar {
+  justify-content: center;
+  gap: 4px 12px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 700;
+}
+/* כתובת המייל או המספר בתוך ההודעה */
+.contactSnackbarValue {
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+/* כפתור ההעתקה בתוך ההודעה */
+.contactSnackbar .MuiSnackbarContent-action {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+.contactSnackbarCopy {
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 800;
+}
+.contactSnackbarCopy:hover {
+  background: #33369f;
+}
+.contactSnackbarCopy .MuiButton-startIcon {
+  margin-inline: 0 6px;
+}
+
+/* ---------- טאבלט: טור אחד ---------- */
+@media (max-width: 960px) {
+  #contactPage {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    padding-top: 28px;
+  }
+  #contactCard {
+    width: min(100%, 620px);
+    justify-self: center;
+    box-sizing: border-box;
+  }
+}
+
+/* ---------- סלולרי: כל הכפתורים אחד מתחת לשני ---------- */
+@media (max-width: 599px) {
+  #contactButtons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #contactBody {
+    font-size: 16px;
+  }
+}
+
+/* ---------- מחשב: גדלים לפי גובה החלון, כדי שהעמוד ייכנס במסך בלי גלילה ---------- */
+@media (min-width: 961px) {
+  #contactPage {
+    padding-block: calc(28 * var(--u)) calc(36 * var(--u));
+  }
+  #contactTitle {
+    margin-top: calc(18 * var(--u));
+    font-size: min(3.8vw, 58 * var(--u));
+  }
+  #contactSubTitle {
+    font-size: clamp(17px, 22 * var(--u), 1.5vw);
+  }
+  #contactBody {
+    gap: calc(12 * var(--u));
+    margin-top: calc(20 * var(--u));
+    font-size: clamp(15px, 18 * var(--u), 1.15vw);
+  }
+  #contactCard {
+    padding: calc(30 * var(--u)) clamp(22px, 2.6vw, 36px);
+  }
+  #contactInvitation {
+    margin-block: calc(18 * var(--u));
+    font-size: clamp(15px, 17 * var(--u), 17px);
+  }
+  .contactButton {
+    padding-block: calc(11 * var(--u));
+  }
+  #contactClosing {
+    margin-top: calc(14 * var(--u));
+    padding-top: calc(14 * var(--u));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #contactAvailabilityDot {
+    animation: none;
+  }
+  .contactButton {
+    transition: none;
+  }
+}

@@ -44,6 +44,20 @@
 #optionsBox a.active {
   color: var(--sky);
 }
+/* CODE הוא כפתור של MUI (קישור ל-GitHub), ו-MUI מוסיף לו ריפוד, משקל וצבע משלו.
+   כאן מבטלים אותם, כדי שייראה בדיוק כמו שאר הקישורים בנב-בר */
+#optionsBox .MuiButton-root {
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+#optionsBox .MuiButton-root:hover {
+  background: none;
+  color: var(--soft);
+}
 
 /* סלולרי: השם בשורה אחת ומתחתיו כל הקישורים בשורה */
 @media (max-width: 599px) {

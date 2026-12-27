@@ -14,6 +14,7 @@ import {
   homePageIntroductionHeb8,
   homePageStats,
   profilePhoto,
+  siteCodeUrl,
 } from "../assets/Text";
 import { ToolIcons } from "../components/ToolIcons";
 import "../css/homePage.css";
@@ -62,9 +63,6 @@ function HomePage() {
               {homePageIntroductionHeb4} <ToolIcons />
             </Typography>
           </Box>
-
-          {/* component={Link}: הכפתורים נראים כמו כפתורי MUI, אבל מנווטים כמו הנב-בר, בלי טעינה מחדש.
-              קודם היה href='#portfolio', ובגלל HashRouter הכתובת יצאה /#portfolio ולא /#/portfolio, כלומר עמוד 404. */}
           <Box id='introductionButtons'>
             <Button
               variant='contained'
@@ -74,11 +72,15 @@ function HomePage() {
               to='/portfolio'>
               Portfolio
             </Button>
+            {/* site code מוביל לאתר חיצוני (GitHub), ולכן זה קישור רגיל עם href ולא Link.
+                target='_blank' פותח בלשונית חדשה, כדי שהאתר יישאר פתוח.
+                rel='noopener noreferrer' מונע מהאתר שנפתח לשלוט בלשונית של האתר שלנו */}
             <Button
               variant='outlined'
               className='heroButton'
-              component={Link}
-              to='/code'>
+              href={siteCodeUrl}
+              target='_blank'
+              rel='noopener noreferrer'>
               site code
             </Button>
             <Button

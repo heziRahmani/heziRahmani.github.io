@@ -7,15 +7,20 @@ import "../css/portfolio.css";
 // עמוד תיק העבודות: הכניסה לכל הפרויקטים.
 // המטרה: להציג רשימה של כל הפרויקטים מ-projects.ts, עם תקציר קצר לכל אחד.
 // לחיצה על פרויקט פותחת את העמוד שלו (ProjectPage), ושם מופיעים כל הפרטים.
+import { pageTitles } from "../assets/Text";
+
 export default function Portfolio() {
   return (
     <Box component='main' id='portfolioPage' dir='rtl' lang='he'>
+      {/* השם של העמוד בלשונית של הדפדפן. ב-React 19 אפשר לכתוב <title> בתוך קומפוננטה, ו-React מעביר אותו ל-head */}
+      <title>{pageTitles.portfolio}</title>
       <Box component='header' id='portfolioHeader'>
         <Typography variant='h1' id='portfolioTitle'>
           תיק עבודות
         </Typography>
         <Typography variant='inherit' id='portfolioLead'>
-          בחרו פרויקט כדי לראות את הצורך שממנו התחיל, מה המערכת עושה וסרטון הדגמה.
+          בחרו פרויקט כדי לראות את הצורך שממנו התחיל, מה המערכת עושה וסרטון
+          הדגמה.
         </Typography>
       </Box>
 

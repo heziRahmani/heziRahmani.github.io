@@ -1,0 +1,224 @@
+/* ציר הזמן של מקומות העבודה, ומתחתיו הכישורים הטכנולוגיים, בדף יצירת הקשר.
+   מחשב: התחנות זו לצד זו, על קו אופקי אחד.
+   טאבלט וסלולרי: אחת מתחת לשנייה, על קו אנכי בצד ימין. */
+
+/* העוטף של שני החלקים. אותו רוחב כמו #contactPage, כדי שהכול יהיה מיושר לאותם קווים */
+#contactResume {
+  display: grid;
+  gap: 56px;
+  box-sizing: border-box;
+  width: min(1356px, 100% - 40px);
+  margin-inline: auto;
+  padding: 16px 0 72px;
+}
+
+.resumeTitle {
+  margin: 0 0 20px;
+  font: inherit;
+  font-size: clamp(26px, 2.4vw, 36px);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+/* פאנל הזכוכית שמחזיק את כל ציר הזמן */
+#experienceList {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  margin: 0;
+  padding: 40px clamp(24px, 3vw, 44px) 32px;
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background: var(--glass);
+  list-style: none;
+}
+/* הקו שמחבר את התחנות. הוא נמשך מימין לשמאל, כמו כיוון הקריאה */
+#experienceList::before {
+  content: "";
+  position: absolute;
+  top: 46px;
+  inset-inline: clamp(24px, 3vw, 44px);
+  height: 2px;
+  background: linear-gradient(to left, var(--sky), var(--lilac) 70%, transparent);
+  opacity: 0.6;
+}
+
+.experienceItem {
+  position: relative;
+  padding-top: 30px;
+}
+
+.experienceDot {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sky), var(--lilac));
+  box-shadow: 0 0 0 5px rgb(124 200 255 / 0.18);
+}
+
+.experienceYears {
+  display: block;
+  color: var(--sky);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.experienceCompany {
+  margin: 4px 0 0;
+  font: inherit;
+  font-size: clamp(22px, 1.8vw, 28px);
+  font-weight: 900;
+  line-height: 1.25;
+}
+.experienceCompany a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.experienceCompany a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--sky);
+  text-underline-offset: 5px;
+}
+.experienceLinkIcon.MuiSvgIcon-root {
+  font-size: 0.7em;
+  color: var(--sky);
+}
+
+.experienceRole {
+  margin: 2px 0 0;
+  color: var(--lilac);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.experienceDescription {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* טאבלט וסלולרי: תחנה מתחת לתחנה, והקו עובר לצד ימין */
+@media (max-width: 960px) {
+  #contactResume {
+    gap: 44px;
+    padding-bottom: 56px;
+  }
+  #experienceList {
+    grid-auto-flow: row;
+    gap: 32px;
+    padding: 28px 56px 28px 28px;
+  }
+  #experienceList::before {
+    top: 34px;
+    bottom: 40px;
+    inset-inline: auto;
+    inset-inline-start: 34px;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(to bottom, var(--sky), var(--lilac) 70%, transparent);
+  }
+  .experienceItem {
+    padding-top: 0;
+  }
+  .experienceDot {
+    top: 6px;
+    inset-inline-start: -28px;
+  }
+}
+
+@media (max-width: 599px) {
+  #experienceList {
+    padding: 24px 48px 24px 20px;
+  }
+  #experienceList::before {
+    inset-inline-start: 26px;
+  }
+  .experienceDot {
+    inset-inline-start: -28px;
+  }
+  .experienceDescription {
+    font-size: 15px;
+  }
+}
+
+/* ---------- הכישורים הטכנולוגיים ---------- */
+/* פאנל זכוכית אחד, ובו שורה לכל קטגוריה: השם מימין, והכלים כתגיות משמאל */
+#skillsList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(28px, 4vw, 64px);
+  margin: 0;
+  padding: 12px clamp(24px, 3vw, 44px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background: var(--glass);
+}
+.skillsRow {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+/* בשורה האחרונה של כל טור אין קו תחתון */
+.skillsRow:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+.skillsCategory {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+}
+.skillsItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skillsItems li {
+  padding: 5px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* טאבלט: טור אחד של שורות */
+@media (max-width: 960px) {
+  #skillsList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .skillsRow:nth-last-child(2) {
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  }
+}
+/* סלולרי: שם הקטגוריה מעל התגיות, כי אין מקום לשניהם באותה שורה */
+@media (max-width: 599px) {
+  #skillsList {
+    padding: 8px 20px;
+  }
+  .skillsRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}

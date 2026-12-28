@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="en">
+<!-- lang="he": האתר בעברית, כדי שקוראי מסך יקריאו בעברית וגוגל יסווג נכון.
+     בלי dir="rtl" כאן: כל עמוד מגדיר את הכיוון של החלקים שלו, ו-rtl על כל הדף היה הופך את דף הבית ומזיז את פס הגלילה שמאלה -->
+<html lang="he">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -12,6 +14,30 @@
       href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&display=swap"
     />
     <title>Hezi Rahmani | Full Stack Developer</title>
+
+    <!-- התיאור שגוגל מציג בתוצאות החיפוש -->
+    <meta
+      name="description"
+      content="חזי רחמני – מפתח Full Stack עם 5.5 שנות ניסיון ב-React, ב-C#, ב-ASP.NET וב-MySQL. תיק עבודות, ניסיון תעסוקתי ודרכים ליצירת קשר."
+    />
+    <meta name="theme-color" content="#23258f" />
+
+    <!-- התצוגה המקדימה שמופיעה כששולחים קישור לאתר ב-WhatsApp, ב-LinkedIn, בפייסבוק ועוד.
+         og:image חייב להיות כתובת מלאה, ולכן הוא יעבוד רק אחרי שהאתר יעלה ל-GitHub Pages -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="he_IL" />
+    <meta property="og:site_name" content="Hezi Rahmani" />
+    <meta property="og:title" content="חזי רחמני | מפתח Full Stack" />
+    <meta
+      property="og:description"
+      content="תיק עבודות, ניסיון תעסוקתי ודרכים ליצירת קשר. React, C#, ASP.NET, MySQL."
+    />
+    <meta property="og:url" content="https://hezirahmani.github.io/" />
+    <meta property="og:image" content="https://hezirahmani.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="חזי רחמני, מפתח Full Stack" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="root"></div>

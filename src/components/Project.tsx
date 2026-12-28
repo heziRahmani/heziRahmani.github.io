@@ -1,26 +1,23 @@
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
 import Typography from "@mui/material/Typography";
-// הטיפוס נקרא גם הוא Project, ולכן מייבאים אותו בשם אחר כדי שלא יתנגש עם שם הקומפוננטה
 import type { Project as ProjectData } from "../types/interface";
 import { toParagraphs } from "../helpers/textUtils";
 import VideoPlayer from "./VideoPlayer";
 import "../css/portfolio.css";
+import Button from "@mui/material/Button";
+import "../css/homePage.css"; // בשביל העיצוב של heroButton, כמו הכפתורים בדף הבית
+import { downloadNotice } from "../assets/Text";
 
-// התרגום של category לטקסט שמוצג באתר
 const categoryLabels: Record<ProjectData["category"], string> = {
   personal: "פרויקט אישי",
   professional: "פרויקט מקצועי",
 };
 
-// ה-props של הקומפוננטה: פרויקט אחד מתוך המערך שב-projects.ts
 type ProjectProps = {
   project: ProjectData;
 };
 
-// קומפוננטה של פרויקט יחיד, עם כל הפרטים. מוצגת בעמוד של הפרויקט (ProjectPage).
-// המטרה: שכל הפרויקטים ייראו אותו דבר, ושכדי להוסיף פרויקט יספיק להוסיף נתונים ל-projects.ts בלי לגעת בעיצוב.
-// היא מקבלת פרויקט אחד ב-props ומחזירה את הכרטיס שלו.
 export function Project({ project }: ProjectProps) {
   // demoVideo אינו שדה חובה. שומרים אותו במשתנה כדי לבדוק פעם אחת אם יש סרטון, ולהשתמש בתשובה בשני מקומות:
   // בעמודת הסרטון, ובבחירת הפריסה (בלי סרטון אין עמודה ריקה, והשם והצורך מתרחבים לכל הרוחב).
@@ -87,15 +84,41 @@ export function Project({ project }: ProjectProps) {
             <VideoPlayer
               videoUrl={demoVideo}
               title={project.title}
-              // coverImage יכול להיות מחרוזת ריקה. || undefined הופך אותה ל"אין תמונה", ואז הנגן מציג פריים מהסרטון
               poster={project.coverImage || undefined}
             />
+            {/* תיקון: הקישור נלקח מ-links.download (ב-projects.ts), ולא מ-project.Download שלא היה קיים בנתונים.
+                הכפתור מוצג רק אם יש קישור, כדי שלא יופיע כפתור שלא עושה כלום.
+                download אומר לדפדפן להוריד את הקובץ במקום לנסות לפתוח אותו */}
+            {project.links.download && (
+              <Button
+                variant='contained'
+                disableElevation
+                className='heroButton heroButtonPrimary'
+                href={project.links.download}
+                download
+                sx={{ mt: 2 }}>
+                הורדת התוכנה
+              </Button>
+            )}
+            {/* מתחת לכפתור: מה לעשות אם Windows מציג אזהרה, ולמה היא מופיעה.
+                details פותח וסוגר את ההסבר בלחיצה, בלי קוד: רוב המבקרים צריכים רק את ההוראה, וההסבר המלא זמין למי שרוצה */}
+            {project.links.download && (
+              <Box className='projectDownloadNotice'>
+                <Typography variant='inherit' component='p'>
+                  {downloadNotice.warning}
+                </Typography>
+                <Box component='details'>
+                  <Box component='summary'>{downloadNotice.whyTitle}</Box>
+                  <Typography variant='inherit' component='p'>
+                    {downloadNotice.why}
+                  </Typography>
+                </Box>
+              </Box>
+            )}
           </Box>
         )}
       </Box>
 
-      {/* חלק תחתון: היכולות של המערכת */}
-      {/* בפרויקט בלי יכולות לא מציגים כותרת ריקה */}
       {project.features.length > 0 && (
         <Box className='portfolioProjectBottom'>
           <Typography variant='h3' className='portfolioSectionTitle'>

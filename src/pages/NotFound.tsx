@@ -22,6 +22,8 @@ const floatingGlyphs = ["{ }", "</>", "?", "null", "404", "//", "=>"];
 
 // עמוד 404: מוצג בכל כתובת שלא מוגדרת ב-App (path='*').
 // המטרה: שמי שהגיע לכתובת שגויה יבין מיד מה קרה, יחייך, ויוכל לחזור לאתר בלחיצה אחת.
+import { pageTitles } from "../assets/Text";
+
 export default function NotFound() {
   // הכתובת שהמשתמש ניסה לפתוח, כדי להציג אותה בכרטיס הקוד
   const { pathname } = useLocation();
@@ -42,6 +44,8 @@ export default function NotFound() {
 
   return (
     <Box component='main' id='notFoundPage' dir='rtl' lang='he'>
+      {/* השם של העמוד בלשונית של הדפדפן. ב-React 19 אפשר לכתוב <title> בתוך קומפוננטה, ו-React מעביר אותו ל-head */}
+      <title>{pageTitles.notFound}</title>
       {/* קישוט בלבד, ולכן aria-hidden: קוראי מסך לא צריכים להקריא אותו */}
       <Box id='notFoundGlyphs' aria-hidden='true'>
         {floatingGlyphs.map((glyph) => (
@@ -71,7 +75,9 @@ export default function NotFound() {
               key={tries}
               src='/logo-light.png'
               alt=''
-              className={tries > 0 ? "notFoundLion notFoundLionJump" : "notFoundLion"}
+              className={
+                tries > 0 ? "notFoundLion notFoundLionJump" : "notFoundLion"
+              }
             />
             <Box id='notFoundLens' aria-hidden='true' />
           </ButtonBase>
@@ -93,7 +99,8 @@ export default function NotFound() {
           הדף הזה לא נמצא
         </Typography>
         <Typography variant='inherit' id='notFoundLead'>
-          חיפשתי בכל המערך ואין דף בכתובת הזאת. אולי יש טעות בקישור, ואולי הדף עוד בפיתוח.
+          חיפשתי בכל המערך ואין דף בכתובת הזאת. אולי יש טעות בקישור, ואולי הדף
+          עוד בפיתוח.
         </Typography>
 
         <Box id='notFoundButtons'>

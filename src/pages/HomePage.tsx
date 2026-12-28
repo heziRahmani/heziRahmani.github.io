@@ -12,20 +12,19 @@ import {
   homePageIntroductionHeb6,
   homePageIntroductionHeb7,
   homePageIntroductionHeb8,
+  homePageIntroductionHeb9,
   homePageStats,
+  pageTitles,
   profilePhoto,
   siteCodeUrl,
 } from "../assets/Text";
 import { ToolIcons } from "../components/ToolIcons";
 import "../css/homePage.css";
 
-// דף הבית.
-// המטרה: להציג מי אני ובמה אני עובד במסך אחד. כל הטקסטים נמצאים ב-Text.ts, כדי שאפשר יהיה לשנות אותם בלי לגעת בעיצוב.
-// ה-id נשארו כמו שהיו, כי קובץ ה-CSS מעצב לפיהם.
 function HomePage() {
   return (
     <Box id='homePageContainer'>
-      {/* סימני הקוד ברקע. aria-hidden כי הם קישוט בלבד, וקוראי מסך לא צריכים להקריא אותם */}
+      <title>{pageTitles.home}</title>
       <Box id='homePageGlyphs' aria-hidden='true'>
         <Box component='span'>{"</>"}</Box>
         <Box component='span'>{"{ }"}</Box>
@@ -33,8 +32,6 @@ function HomePage() {
         <Box component='span'>{"//"}</Box>
         <Box component='span'>=&gt;</Box>
       </Box>
-
-      {/* <NavBar /> */}
 
       <Box component='main' id='homePageContainerItems'>
         <Box
@@ -58,6 +55,7 @@ function HomePage() {
               <Box component='li'>
                 {homePageIntroductionHeb7} {homePageIntroductionHeb8}
               </Box>
+              <Box component='li'>{homePageIntroductionHeb9}</Box>
             </Box>
             <Typography variant='inherit'>
               {homePageIntroductionHeb4} <ToolIcons />
@@ -72,9 +70,6 @@ function HomePage() {
               to='/portfolio'>
               Portfolio
             </Button>
-            {/* site code מוביל לאתר חיצוני (GitHub), ולכן זה קישור רגיל עם href ולא Link.
-                target='_blank' פותח בלשונית חדשה, כדי שהאתר יישאר פתוח.
-                rel='noopener noreferrer' מונע מהאתר שנפתח לשלוט בלשונית של האתר שלנו */}
             <Button
               variant='outlined'
               className='heroButton'
@@ -93,7 +88,6 @@ function HomePage() {
           </Box>
 
           <Box component='ul' id='introductionStats'>
-            {/* הנתונים מגיעים מ-Text.ts. key={stat.value} כי כל ערך שונה */}
             {homePageStats.map((stat) => (
               <Box component='li' key={stat.value}>
                 <Typography variant='inherit' component='strong'>
@@ -113,7 +107,6 @@ function HomePage() {
           aria-label='Hezi Rahmani'>
           <Box id='heroOrbit' aria-hidden='true' />
           <Box id='heroPhoto'>
-            {/* אם הוגדרה תמונה ב-Text.ts מציגים אותה, ואם לא, את האותיות HR */}
             {profilePhoto ? (
               <Box
                 component='img'

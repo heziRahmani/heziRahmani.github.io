@@ -3,6 +3,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { Link, useParams } from "react-router";
 import { projects } from "../Data/projects";
+import { pageTitles } from "../assets/Text";
 import { Project } from "../components/Project";
 import "../css/portfolio.css";
 
@@ -21,6 +22,12 @@ export default function ProjectPage() {
 
   return (
     <Box component='main' id='portfolioPage' dir='rtl' lang='he'>
+      {/* השם של העמוד בלשונית של הדפדפן. ב-React 19 אפשר לכתוב <title> בתוך קומפוננטה, ו-React מעביר אותו ל-head כאן: שם הפרויקט, או "הפרויקט לא נמצא" */}
+      <title>
+        {project
+          ? project.title + pageTitles.projectSuffix
+          : pageTitles.projectNotFound}
+      </title>
       <Link to='/portfolio' id='projectBackLink'>
         חזרה לתיק העבודות
       </Link>

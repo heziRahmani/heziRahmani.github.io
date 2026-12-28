@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# קבצי התקנה של תוכנות: גדולים מדי ל-repository (GitHub מגביל ל-100MB). הם מועלים ל-GitHub Releases
+public/files/*.exe

@@ -187,3 +187,35 @@
     grid-template-areas: "name" "need";
   }
 }
+
+/* ההסבר מתחת לכפתור "הורדת התוכנה": טקסט קטן ושקט, כדי שלא יתחרה בכפתור */
+.projectDownloadNotice {
+  margin-top: 14px;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.projectDownloadNotice p {
+  margin: 0;
+}
+.projectDownloadNotice summary {
+  width: fit-content;
+  margin-top: 8px;
+  color: var(--sky);
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.projectDownloadNotice summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.projectDownloadNotice summary:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+}
+.projectDownloadNotice details p {
+  margin-top: 8px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--glass-border);
+}

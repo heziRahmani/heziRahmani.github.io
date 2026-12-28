@@ -15,6 +15,7 @@ const {
   whatsappMessage,
   github,
   resume,
+  HebrewResume,
 } = contactDetails;
 
 export const contactLinks = {
@@ -32,4 +33,5 @@ export const contactLinks = {
   github,
 
   resume,
+  HebrewResume,
 } as const;

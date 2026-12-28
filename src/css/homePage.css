@@ -268,21 +268,24 @@
     flex: 1;
     grid-template-columns: minmax(0, 1fr);
     align-content: space-evenly;
-    gap: 32px;
+    gap: 20px;
     width: 100%;
-    padding: 24px 40px 32px;
+    /* שונה: הריפוד העליון והתחתון ירד מ-24px/32px ל-16px/20px, כדי שהפריט הארוך ברשימה (Heb9) לא ייצור גלילה בטאבלט */
+    padding: 16px 40px 20px;
   }
   #introductionTitle {
     font-size: clamp(38px, 6vw, 56px);
   }
   #introductionLead {
     margin: 16px 0 10px;
-    font-size: 20px;
+    /* שונה: בטאבלט צר (600–700px) הטקסט מתכווץ מעט, כדי שהפריט הארוך ברשימה (Heb9) לא ייצור גלילה */
+    font-size: clamp(17px, 2.6vw, 20px);
   }
   #introductionText {
     max-width: none;
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: clamp(15px, 2.2vw, 17px);
+    /* שונה: 1.6 → 1.5, מאותה סיבה */
+    line-height: 1.5;
   }
   #introductionButtons {
     margin-top: 22px;
@@ -453,9 +456,13 @@
     margin: calc(20 * var(--u)) 0 calc(12 * var(--u));
     font-size: clamp(16px, 22 * var(--u), 1.6vw);
   }
+  /* שונה: נוסף פריט ארוך לרשימה (Heb9), ובמסכים נמוכים הדף כבר לא נכנס בלי גלילה.
+     max-width: none נותן לטקסט את כל רוחב הטור במקום 62 תווים, ולכן הוא תופס פחות שורות.
+     הגודל המינימלי ירד מ-14px ל-13px והמרווח בין השורות מ-1.6 ל-1.5, כדי שהטקסט יוכל להתכווץ עוד קצת */
   #introductionText {
-    font-size: clamp(14px, 18 * var(--u), 18px);
-    line-height: 1.6;
+    max-width: none;
+    font-size: clamp(13px, 18 * var(--u), 18px);
+    line-height: 1.5;
   }
   #introductionButtons {
     margin-top: calc(24 * var(--u));

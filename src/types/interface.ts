@@ -4,6 +4,7 @@ export interface ProjectFeature {
 }
 export interface ProjectLinks {
   demoVideo?: string;
+  downloadGuide?: string;
   download?: string;
   documentation?: string;
   github?: string;

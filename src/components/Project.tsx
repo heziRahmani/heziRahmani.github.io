@@ -85,6 +85,17 @@ export function Project({ project }: ProjectProps) {
                 הורדת התוכנה
               </Button>
             )}
+            {project.links.downloadGuide && (
+              <Button
+                variant='contained'
+                disableElevation
+                className='heroButton heroButtonPrimary'
+                href={project.links.downloadGuide}
+                download
+                sx={{ mt: 2, mr: 2 }}>
+                הורדת מדריך
+              </Button>
+            )}
             {project.links.download && (
               <Box className='projectDownloadNotice'>
                 <Typography variant='inherit' component='p'>

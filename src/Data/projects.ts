@@ -196,6 +196,7 @@ export const projects: Project[] = [
       demoVideo: "/videos/PhotoSorter.mp4",
       download:
         "https://github.com/heziRahmani/heziRahmani.github.io/releases/download/v1.0.0/PhotoSorter-Setup-1.0.0.exe",
+      downloadGuide: "\files\PhotoSorterGuide.pdf",
       documentation: "",
       github: "",
       liveWebsite: "",

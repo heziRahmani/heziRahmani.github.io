@@ -43,13 +43,69 @@ export const homePageChips = [
   "B2B systems",
 ];
 
-// ציר הזמן של מקומות העבודה, בדף יצירת הקשר.
-// כדי להוסיף מקום עבודה, מוסיפים אובייקט למערך. הראשון במערך מוצג ראשון, ולכן החדש ביותר נכתב למעלה.
-// url ריק ("") אומר שאין לחברה אתר, ואז השם מוצג בלי קישור.
+export const aboutMeTitle: string = "קצת עליי";
+
+export const aboutMeIntro = {
+  subtitle: "מפתח " + "Full-Stack" + " מנוסה",
+  subtitleStack: "(React / C#)",
+  paragraphs: [
+    "שמי חזי רחמני, מפתח " +
+      "Full-Stack" +
+      " עם 5.5 שנות ניסיון מעשי בפיתוח מערכות מורכבות, עם התמחות מובהקת ביישומי " +
+      "B2B" +
+      ".",
+    "ארגז הכלים המרכזי שלי כולל " +
+      "React, C#, ASP.NET" +
+      " ו-" +
+      "MySQL" +
+      ".",
+    "לאורך שנותיי כמפתח, הובלתי פיתוח פיצ'רים מקצה לקצה והתמחיתי בנושאים הבאים:",
+  ],
+  focusAreas: [
+    {
+      title: "ארכיטקטורת " + "Frontend" + " מתקדמת",
+      text:
+        "בניית ממשקי משתמש מורכבים ב-" +
+        "React" +
+        " תוך שימוש ב-" +
+        "Context, Hooks" +
+        " ו-" +
+        "Custom Hooks" +
+        ", לצד עיצוב קפדני ב-" +
+        "CSS/SCSS" +
+        ".",
+    },
+    {
+      title: "פיתוח " + "Server-Side" + " ודאטה-בייסים",
+      text:
+        "כתיבת לוגיקה עסקית יציבה ב-" +
+        "C# / ASP.NET" +
+        " ועבודה מול בסיסי נתונים מורכבים ב-" +
+        "MySQL" +
+        ".",
+    },
+    {
+      title: "מודרניזציה ולוקליזציה",
+      text:
+        "הסבת קוד ומערכות " +
+        "Legacy" +
+        " (כולל " +
+        "ASP" +
+        ") לארכיטקטורות חדישות, ביצוע " +
+        "Redesign" +
+        " מלא למערכות קיימות, ותרגום והתאמת המערכת לשפות שונות (" +
+        "Localization" +
+        ").",
+    },
+  ],
+  closing:
+    "אני זמין כעת למשרה מלאה באזור המרכז והשפלה (מתאים גם למודל היברידי). אשמח מאוד לתאם שיחת היכרות וראיון.",
+};
+
 export const workExperienceTitle: string = "איפה עבדתי";
 export const workExperience = [
   {
-    years: "09/2022 – היום",
+    years: "09/2022 – 06/2026",
     company: "SMS",
     url: "https://www.smscrm.co.il/",
     role: "Full-Stack Developer",
@@ -95,12 +151,9 @@ export const workExperience = [
       " ופתרון תקלות רשת מורכבות.",
   },
 ];
-// הטקסט שקוראי מסך מקריאים ליד שם החברה, כי הקישור נפתח בלשונית חדשה
 export const workExperienceLinkHint: string =
   "האתר של החברה, נפתח בלשונית חדשה";
 
-// הכישורים הטכנולוגיים, מתחת לציר הזמן בדף יצירת הקשר.
-// כל שורה היא קטגוריה ורשימת הכלים שלה. כדי להוסיף כלי, מוסיפים אותו ל-items של הקטגוריה.
 export const technicalSkillsTitle: string = "כישורים טכנולוגיים";
 export const technicalSkills = [
   {
@@ -109,18 +162,11 @@ export const technicalSkills = [
   },
   {
     category: "ספריות וסביבות עבודה",
-    items: [
-      "React",
-      "ASP.NET",
-      "Material-UI (MUI)",
-      "Web API",
-      "REST APIs",
-      "WordPress",
-    ],
+    items: ["React", "ASP.NET", "Material-UI (MUI)", "Web API", "REST APIs"],
   },
   {
     category: "בסיסי נתונים",
-    items: ["MySQL", "SQL Server", "T-SQL", "MongoDB"],
+    items: ["MySQL", "SQL Server", "T-SQL"],
   },
   {
     category: "כלים",
@@ -141,29 +187,78 @@ export const technicalSkills = [
   },
 ];
 
-// השם שמופיע בלשונית של הדפדפן בכל עמוד. כך אפשר להבחין בין לשוניות ובהיסטוריה
+export const siteTechnologiesTitle: string = "הטכנולוגיות של האתר הזה";
+export const siteTechnologiesIntro: string =
+  "בניתי את האתר הזה מאפס. כל שינוי נבדק ועולה לאוויר אוטומטית עם " +
+  "GitHub Actions" +
+  ".";
+export const siteTechnologies = [
+  {
+    category: "ממשק ופיתוח",
+    items: [
+      "React",
+      "TypeScript",
+      "React Router",
+      "Material UI",
+      "Responsive Design",
+    ],
+  },
+  {
+    category: "ניהול קוד",
+    items: ["Git Branches", "Pull Requests"],
+  },
+  {
+    category: "בדיקות והעלאה לאוויר",
+    items: ["GitHub Actions", "CI/CD", "GitHub Pages"],
+  },
+  {
+    category: "הפצת תוכנה וניהול גרסאות",
+    items: ["GitHub Releases"],
+  },
+];
+
 export const pageTitles = {
   home: "Hezi Rahmani | Full Stack Developer",
   portfolio: "תיק עבודות | " + "Hezi Rahmani",
   connect: "יצירת קשר | " + "Hezi Rahmani",
+  about: "קצת עליי | " + "Hezi Rahmani",
   notFound: "הדף לא נמצא | " + "Hezi Rahmani",
   projectNotFound: "הפרויקט לא נמצא | " + "Hezi Rahmani",
-  // בעמוד של פרויקט: שם הפרויקט, ואחריו הטקסט הזה
   projectSuffix: " | Hezi Rahmani",
 };
 
-// ההסבר שמופיע מתחת לכפתור "הורדת התוכנה" בעמוד של פרויקט.
-// \u00A0 הוא רווח שלא נשבר, כדי שהשם של האזהרה לא יתפצל בין שתי שורות.
-// קובצי ההתקנה שלי לא חתומים דיגיטלית, ולכן Windows מציג אזהרה לפני ההתקנה. ההסבר מראה למבקר איך להמשיך, ולמה האזהרה מופיעה
 export const downloadNotice = {
   warning:
-    "ייתכן שתופיע אזהרה כחולה של " + "Windows" + " שכתוב בה " + "Windows\u00A0protected\u00A0your\u00A0PC" + ". כדי להמשיך, לוחצים על " + "More info" + " ואז על " + "Run anyway" + ".",
+    "ייתכן שתופיע אזהרה כחולה של " +
+    "Windows" +
+    " שכתוב בה " +
+    "Windows\u00A0protected\u00A0your\u00A0PC" +
+    ". כדי להמשיך, לוחצים על " +
+    "More info" +
+    " ואז על " +
+    "Run anyway" +
+    ".",
   whyTitle: "למה זה קורה?",
   why:
-    "המסנן " + "SmartScreen" + " של " + "Windows" + " מציג את האזהרה הזאת לכל תוכנה שאין לה חתימה דיגיטלית, ושעוד לא הורידו אותה הרבה אנשים. חתימה דיגיטלית היא אישור בתשלום שנותנת חברה חיצונית, והוא מאמת מי פרסם את התוכנה. בדרך כלל רק חברות קונות אותו, ולכן תוכנות של מפתחים עצמאיים מקבלות את האזהרה הזאת. האזהרה לא אומרת שנמצאה בעיה בקובץ, אלא רק ש-" + "Windows" + " עוד לא מכיר אותו.",
+    "המסנן " +
+    "SmartScreen" +
+    " של " +
+    "Windows" +
+    " מציג את האזהרה הזאת לכל תוכנה שאין לה חתימה דיגיטלית, ושעוד לא הורידו אותה הרבה אנשים. חתימה דיגיטלית היא אישור בתשלום שנותנת חברה חיצונית, והוא מאמת מי פרסם את התוכנה. בדרך כלל רק חברות קונות אותו, ולכן תוכנות של מפתחים עצמאיים מקבלות את האזהרה הזאת. האזהרה לא אומרת שנמצאה בעיה בקובץ, אלא רק ש-" +
+    "Windows" +
+    " עוד לא מכיר אותו.",
 };
 
 export const profilePhoto: string = "/logo-light.png";
+
+export const navBarText = {
+  name: "חזי רחמני",
+  home: "דף הבית",
+  portfolio: "תיק עבודות",
+  about: "קצת עליי",
+  code: "קוד האתר",
+  connect: "צור קשר",
+};
 
 export const siteCodeUrl: string =
   "https://github.com/heziRahmani/heziRahmani.github.io";
@@ -201,7 +296,6 @@ export const contactPageText = {
   notifications: {
     emailCopied: "כתובת המייל הועתקה בהצלחה!",
     copyError: "העתקת כתובת המייל נכשלה.",
-    // ההודעות שמופיעות אחרי לחיצה על "שליחת מייל" ועל "חיוג ישיר" במחשב, עם כפתור העתקה
     emailHint: "לא נפתחה תוכנת מייל? זו הכתובת:",
     phoneHint: "אפשר להתקשר למספר:",
     copy: "העתקה",

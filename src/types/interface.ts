@@ -1,9 +1,7 @@
-//מידע כללי על הפרוייקט
 export interface ProjectFeature {
   title: string;
   description: string;
 }
-//דברים הקשורים לפרוייקט
 export interface ProjectLinks {
   demoVideo?: string;
   download?: string;
@@ -11,7 +9,6 @@ export interface ProjectLinks {
   github?: string;
   liveWebsite?: string;
 }
-//כול המידע של פרוייקט
 export interface Project {
   id: number;
   slug: string;
@@ -34,8 +31,4 @@ export interface Project {
   coverImage?: string;
   gallery?: string[];
   links: ProjectLinks;
-  // תיקון: הוסר Download: "./files/PhotoSorter.lnk".
-  // בתוך interface כותבים רק טיפוסים, לא ערכים. מה שהיה כאן אומר "השדה חובה, והערך שלו חייב להיות בדיוק המחרוזת הזאת",
-  // ולכן projects.ts נכשל (TS2741: Property 'Download' is missing), וגם ה-build נכשל.
-  // לקישור ההורדה כבר יש מקום: links.download (ב-ProjectLinks למעלה), וממלאים אותו ב-projects.ts.
 }

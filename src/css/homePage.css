@@ -1,4 +1,3 @@
-/* הרקע והצבעים עברו ל-site.css, כדי שיחולו על כל העמודים */
 #homePageContainer {
   position: relative;
   isolation: isolate;
@@ -6,7 +5,6 @@
   overflow: hidden;
 }
 
-/* סימני קוד ברקע */
 #homePageGlyphs span {
   position: absolute;
   z-index: -1;
@@ -30,7 +28,6 @@
   padding: 40px clamp(20px, 5vw, 72px) 56px;
 }
 
-/* צד הטקסט */
 #introductionTitle {
   margin: 0;
   color: #fff;
@@ -125,7 +122,6 @@
   line-height: 1.4;
 }
 
-/* צד התמונה */
 #homePageRightBoxHero {
   --photo: min(74%, 470px);
 
@@ -161,7 +157,6 @@
     conic-gradient(#a864f5, #d6488f 25%, #7a4fc4 45%, #58a6ff 70%, #a864f5)
       border-box;
 }
-/* הלוגו מוצג בשלמותו, מעט מעל המרכז כי כרטיס הקוד מכסה את תחתית העיגול */
 #heroPhoto img {
   width: 72%;
   height: auto;
@@ -258,7 +253,6 @@
   50% { opacity: 0; }
 }
 
-/* טאבלט: הטקסט למעלה, ומתחתיו העיגול וכרטיס הקוד זה לצד זה */
 @media (min-width: 600px) and (max-width: 960px) {
   #homePageContainer {
     display: flex;
@@ -270,7 +264,6 @@
     align-content: space-evenly;
     gap: 20px;
     width: 100%;
-    /* שונה: הריפוד העליון והתחתון ירד מ-24px/32px ל-16px/20px, כדי שהפריט הארוך ברשימה (Heb9) לא ייצור גלילה בטאבלט */
     padding: 16px 40px 20px;
   }
   #introductionTitle {
@@ -278,13 +271,11 @@
   }
   #introductionLead {
     margin: 16px 0 10px;
-    /* שונה: בטאבלט צר (600–700px) הטקסט מתכווץ מעט, כדי שהפריט הארוך ברשימה (Heb9) לא ייצור גלילה */
     font-size: clamp(17px, 2.6vw, 20px);
   }
   #introductionText {
     max-width: none;
     font-size: clamp(15px, 2.2vw, 17px);
-    /* שונה: 1.6 → 1.5, מאותה סיבה */
     line-height: 1.5;
   }
   #introductionButtons {
@@ -341,7 +332,6 @@
   #heroChips li:nth-child(5) { top: auto; right: auto; bottom: 0; left: 12%; }
 }
 
-/* סלולרי: טור אחד, כפתורים ברוחב מלא שנוח ללחוץ עליהם */
 @media (max-width: 599px) {
   #homePageContainerItems {
     grid-template-columns: minmax(0, 1fr);
@@ -419,7 +409,6 @@
   }
 }
 
-/* הסימנים ברקע מופיעים רק במחשב, שם יש להם מקום */
 @media (max-width: 960px) {
   #homePageGlyphs {
     display: none;
@@ -431,7 +420,6 @@
   }
 }
 
-/* מחשב: כל הגדלים מתכווצים לפי גובה החלון, כדי שהדף ייכנס במסך בלי גלילה */
 @media (min-width: 961px) {
   #homePageContainer {
     display: flex;
@@ -456,9 +444,6 @@
     margin: calc(20 * var(--u)) 0 calc(12 * var(--u));
     font-size: clamp(16px, 22 * var(--u), 1.6vw);
   }
-  /* שונה: נוסף פריט ארוך לרשימה (Heb9), ובמסכים נמוכים הדף כבר לא נכנס בלי גלילה.
-     max-width: none נותן לטקסט את כל רוחב הטור במקום 62 תווים, ולכן הוא תופס פחות שורות.
-     הגודל המינימלי ירד מ-14px ל-13px והמרווח בין השורות מ-1.6 ל-1.5, כדי שהטקסט יוכל להתכווץ עוד קצת */
   #introductionText {
     max-width: none;
     font-size: clamp(13px, 18 * var(--u), 18px);

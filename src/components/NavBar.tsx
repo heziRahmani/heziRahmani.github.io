@@ -3,39 +3,37 @@ import "../css/navBar.css";
 import { Link, NavLink } from "react-router";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { Button } from "@mui/material";
-import { siteCodeUrl } from "../assets/Text";
+import { navBarText, siteCodeUrl } from "../assets/Text";
 
 export function NavBar() {
   return (
-    // lang='en': העמוד מוגדר בעברית (lang="he" ב-index.html), אבל הנב-בר באנגלית,
-    // ולכן מסמנים אותו כאנגלית כדי שקוראי מסך יקריאו אותו נכון
-    <Box component='nav' id='navBarContainer' lang='en'>
-      {/* שונה: הלוגו והשם הם עכשיו קישור לדף הבית, כי מבקרים מצפים ללחוץ עליהם כדי לחזור.
-          alt ריק, כי השם שליד הלוגו כבר מסביר לאן הקישור מוביל */}
+    <Box component='nav' id='navBarContainer' dir='rtl' lang='he'>
       <Link to='/' id='nameAndLogoBox'>
         <Box id='logoBox'>
           <Box component='img' src='/logo-light.png' alt='' />
         </Box>
-        <Box id='nameBox'>HEZI RAHMANI</Box>
+        <Box id='nameBox'>{navBarText.name}</Box>
       </Link>
       <Box id='optionsBox'>
         <NavLink to='/' id='navBarOption1'>
-          HOME PAGE
+          {navBarText.home}
         </NavLink>
         <NavLink to='/portfolio' id='navBarOption2'>
-          PORTFOLIO
+          {navBarText.portfolio}
+        </NavLink>
+        <NavLink to='/AboutMe' id='navBarOption3'>
+          {navBarText.about}
         </NavLink>
         <Button
           component='a'
           href={siteCodeUrl}
           target='_blank'
           rel='noopener noreferrer'>
-          CODE
-          {/* שונה: אייקון קטן שמראה שהקישור יוצא מהאתר (GitHub) ונפתח בלשונית חדשה */}
+          {navBarText.code}
           <OpenInNewIcon className='navBarExternalIcon' aria-hidden />
         </Button>
         <NavLink to='/connect' id='navBarOption4'>
-          CONNECT
+          {navBarText.connect}
         </NavLink>
       </Box>
     </Box>

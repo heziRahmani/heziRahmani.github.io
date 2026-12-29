@@ -1,4 +1,3 @@
-/* עמוד תיק העבודות: אותו רוחב כמו הנב-בר, והצבעים מ-site.css */
 #portfolioPage {
   box-sizing: border-box;
   width: min(1356px, 100% - 40px);
@@ -24,7 +23,6 @@
   line-height: 1.6;
 }
 
-/* כרטיס פרויקט: זכוכית שקופה כמו הנב-בר */
 .portfolioProject {
   padding: clamp(20px, 3vw, 40px);
   border: 1px solid var(--glass-border);
@@ -41,7 +39,6 @@
   margin-top: 12px;
 }
 
-/* חלק עליון: שם המוצר | הצורך | סרטון */
 .portfolioProjectTop {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr);
@@ -84,7 +81,6 @@
   justify-content: flex-end;
   margin-top: 20px;
 }
-/* התגיות של MUI (Chip) בסגנון של התגיות בדף הבית */
 .portfolioProject .MuiChip-root {
   height: auto;
   padding: 5px 4px;
@@ -110,7 +106,6 @@
   line-height: 1.3;
 }
 
-/* חלק תחתון: היכולות */
 .portfolioProjectBottom {
   margin-top: clamp(28px, 3.5vw, 44px);
   padding-top: clamp(24px, 3vw, 36px);
@@ -140,7 +135,6 @@
   font-weight: 800;
 }
 
-/* טאבלט: הסרטון למעלה ברוחב מלא, ומתחתיו שם המוצר והצורך זה לצד זה */
 @media (max-width: 1099px) {
   .portfolioProjectTop {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -153,7 +147,6 @@
   }
 }
 
-/* סלולרי: טור אחד - שם המוצר, סרטון, הצורך */
 @media (max-width: 599px) {
   #portfolioPage {
     width: calc(100% - 28px);
@@ -175,8 +168,6 @@
   }
 }
 
-/* פרויקט בלי סרטון: אין עמודת סרטון, והשם והצורך מתחלקים בכל הרוחב.
-   הכלל בסוף הקובץ, כדי שיגבר על הפריסות של כל הגדלים שלמעלה. */
 .portfolioProjectTop.portfolioProjectTopNoVideo {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas: "name need";
@@ -188,7 +179,6 @@
   }
 }
 
-/* ההסבר מתחת לכפתור "הורדת התוכנה": טקסט קטן ושקט, כדי שלא יתחרה בכפתור */
 .projectDownloadNotice {
   margin-top: 14px;
   color: var(--soft);

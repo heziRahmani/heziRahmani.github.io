@@ -1,15 +1,168 @@
-/* ציר הזמן של מקומות העבודה, ומתחתיו הכישורים הטכנולוגיים, בדף יצירת הקשר.
-   מחשב: התחנות זו לצד זו, על קו אופקי אחד.
-   טאבלט וסלולרי: אחת מתחת לשנייה, על קו אנכי בצד ימין. */
-
-/* העוטף של שני החלקים. אותו רוחב כמו #contactPage, כדי שהכול יהיה מיושר לאותם קווים */
-#contactResume {
+#aboutPage {
   display: grid;
   gap: 56px;
   box-sizing: border-box;
   width: min(1356px, 100% - 40px);
   margin-inline: auto;
-  padding: 16px 0 72px;
+  padding: 36px 0 72px;
+}
+
+#aboutTitle {
+  margin: 0;
+  font: inherit;
+  font-size: clamp(34px, 3.8vw, 58px);
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, var(--lilac), var(--sky) 60%, var(--lilac));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#aboutIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 72px);
+}
+
+#aboutVisual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 460px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  overflow: clip;
+  overflow-clip-margin: 24px;
+}
+#aboutOrbit {
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed rgb(200 205 255 / 0.32);
+  border-radius: 50%;
+  animation: aboutSpin 40s linear infinite;
+}
+#aboutOrbit i {
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: var(--sky);
+  box-shadow: 0 0 14px 4px rgb(124 200 255 / 0.55);
+}
+#aboutPhoto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 78%;
+  aspect-ratio: 1;
+  border: 10px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(160deg, #3d46b4, #1b1e66) padding-box,
+    conic-gradient(#a864f5, #d6488f 25%, #7a4fc4 45%, #58a6ff 70%, #a864f5)
+      border-box;
+  animation:
+    aboutFloat 6s ease-in-out infinite,
+    aboutGlow 6s ease-in-out infinite;
+}
+#aboutPhoto img {
+  width: 66%;
+  height: auto;
+  animation: aboutLogoIn 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes aboutSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes aboutFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+@keyframes aboutGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 40px 0 rgb(168 100 245 / 0.25);
+  }
+  50% {
+    box-shadow: 0 0 70px 10px rgb(88 166 255 / 0.4);
+  }
+}
+@keyframes aboutLogoIn {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    rotate: -12deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #aboutOrbit,
+  #aboutPhoto,
+  #aboutPhoto img {
+    animation: none;
+  }
+}
+
+@media (max-width: 960px) {
+  #aboutIntro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  #aboutVisual {
+    order: -1;
+    width: min(60%, 300px);
+  }
+}
+#aboutSubtitle {
+  margin: 10px 0 0;
+  color: #fff;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+#aboutBody {
+  display: grid;
+  gap: 12px;
+  max-width: 70ch;
+  margin-top: 22px;
+  color: var(--soft);
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.75;
+}
+#aboutBody p {
+  margin: 0;
+}
+#aboutFocusAreas {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-inline-start: 22px;
+}
+#aboutFocusAreas li::marker {
+  color: var(--sky);
+}
+#aboutFocusAreas strong {
+  color: #fff;
+  font-weight: 800;
+}
+#aboutDownloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
 }
 
 .resumeTitle {
@@ -20,7 +173,6 @@
   line-height: 1.2;
 }
 
-/* פאנל הזכוכית שמחזיק את כל ציר הזמן */
 #experienceList {
   position: relative;
   display: grid;
@@ -34,7 +186,6 @@
   background: var(--glass);
   list-style: none;
 }
-/* הקו שמחבר את התחנות. הוא נמשך מימין לשמאל, כמו כיוון הקריאה */
 #experienceList::before {
   content: "";
   position: absolute;
@@ -110,11 +261,10 @@
   line-height: 1.65;
 }
 
-/* טאבלט וסלולרי: תחנה מתחת לתחנה, והקו עובר לצד ימין */
 @media (max-width: 960px) {
-  #contactResume {
+  #aboutPage {
     gap: 44px;
-    padding-bottom: 56px;
+    padding-block: 24px 56px;
   }
   #experienceList {
     grid-auto-flow: row;
@@ -154,9 +304,7 @@
   }
 }
 
-/* ---------- הכישורים הטכנולוגיים ---------- */
-/* פאנל זכוכית אחד, ובו שורה לכל קטגוריה: השם מימין, והכלים כתגיות משמאל */
-#skillsList {
+.skillsList {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(28px, 4vw, 64px);
@@ -174,7 +322,6 @@
   padding: 18px 0;
   border-bottom: 1px solid rgb(255 255 255 / 0.12);
 }
-/* בשורה האחרונה של כל טור אין קו תחתון */
 .skillsRow:nth-last-child(-n + 2) {
   border-bottom: 0;
 }
@@ -203,18 +350,16 @@
   line-height: 1.4;
 }
 
-/* טאבלט: טור אחד של שורות */
 @media (max-width: 960px) {
-  #skillsList {
+  .skillsList {
     grid-template-columns: minmax(0, 1fr);
   }
   .skillsRow:nth-last-child(2) {
     border-bottom: 1px solid rgb(255 255 255 / 0.12);
   }
 }
-/* סלולרי: שם הקטגוריה מעל התגיות, כי אין מקום לשניהם באותה שורה */
 @media (max-width: 599px) {
-  #skillsList {
+  .skillsList {
     padding: 8px 20px;
   }
   .skillsRow {

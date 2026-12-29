@@ -1,4 +1,3 @@
-/* רשימת הפרויקטים בעמוד ה-Portfolio */
 #projectList {
   display: grid;
   gap: 20px;
@@ -7,7 +6,6 @@
   list-style: none;
 }
 
-/* כל השורה היא קישור: טקסט מימין ותמונה משמאל, כמו בעמוד הפרויקט */
 .projectListLink {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 360px);
@@ -61,7 +59,6 @@
   justify-content: flex-end;
   margin-top: 16px;
 }
-/* התגיות של MUI (Chip), באותו סגנון כמו בעמוד הפרויקט */
 .projectListLink .MuiChip-root {
   height: auto;
   padding: 4px 2px;
@@ -91,7 +88,6 @@
   text-underline-offset: 4px;
 }
 
-/* התמונה הקטנה */
 .projectListThumb {
   display: grid;
   place-items: center;
@@ -111,7 +107,6 @@
   object-fit: cover;
 }
 
-/* קישור החזרה בעמוד של פרויקט */
 #projectBackLink {
   display: inline-block;
   margin-bottom: 20px;
@@ -124,7 +119,6 @@
   text-underline-offset: 4px;
 }
 
-/* סלולרי: התמונה למעלה והטקסט מתחתיה */
 @media (max-width: 599px) {
   .projectListLink {
     grid-template-columns: minmax(0, 1fr);

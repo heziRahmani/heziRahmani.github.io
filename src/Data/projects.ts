@@ -193,13 +193,7 @@ export const projects: Project[] = [
     gallery: [],
 
     links: {
-      // תיקון: קבצים מתיקיית public נטענים מהשורש של האתר, ולכן הנתיב מתחיל ב-/ ולא בנתיב במחשב.
-      // בנתיב הקודם (D:\projects\...) הדפדפן לא יכול לגשת לקובץ, ו-\ ב-JavaScript הוא תו מיוחד שנמחק מהמחרוזת.
-      // שם הקובץ שונה מ-`PhotoSorter.mp4 ל-PhotoSorter.mp4 (התו ` נכנס לשם בטעות).
       demoVideo: "/videos/PhotoSorter.mp4",
-      // קובץ ההתקנה שוקל 104MB, ו-GitHub לא מקבל ב-repository קבצים מעל 100MB, ולכן הוא לא בתיקיית public.
-      // הוא מועלה ל-GitHub Releases (עד 2GB לקובץ), והקישור כאן מוביל אליו.
-      // הקישור יעבוד רק אחרי שיוצרים Release עם התג v1.0.0 ומעלים אליו את PhotoSorter-Setup-1.0.0.exe
       download:
         "https://github.com/heziRahmani/heziRahmani.github.io/releases/download/v1.0.0/PhotoSorter-Setup-1.0.0.exe",
       documentation: "",

@@ -4,15 +4,11 @@ import { projects } from "../Data/projects";
 import { ProjectListItem } from "../components/ProjectListItem";
 import "../css/portfolio.css";
 
-// עמוד תיק העבודות: הכניסה לכל הפרויקטים.
-// המטרה: להציג רשימה של כל הפרויקטים מ-projects.ts, עם תקציר קצר לכל אחד.
-// לחיצה על פרויקט פותחת את העמוד שלו (ProjectPage), ושם מופיעים כל הפרטים.
 import { pageTitles } from "../assets/Text";
 
 export default function Portfolio() {
   return (
     <Box component='main' id='portfolioPage' dir='rtl' lang='he'>
-      {/* השם של העמוד בלשונית של הדפדפן. ב-React 19 אפשר לכתוב <title> בתוך קומפוננטה, ו-React מעביר אותו ל-head */}
       <title>{pageTitles.portfolio}</title>
       <Box component='header' id='portfolioHeader'>
         <Typography variant='h1' id='portfolioTitle'>
@@ -24,8 +20,6 @@ export default function Portfolio() {
         </Typography>
       </Box>
 
-      {/* כל פרויקט שתוסיף למערך ב-projects.ts יופיע כאן אוטומטית, לפי הסדר שלו במערך.
-          ul כי זו רשימה, וקוראי מסך מקריאים כמה פרויקטים יש בה. ה-key הוא ה-id, שחייב להיות ייחודי */}
       <Box component='ul' id='projectList'>
         {projects.map((project) => (
           <ProjectListItem key={project.id} project={project} />

@@ -2,7 +2,7 @@ import { contactDetails } from "./Text";
 
 function buildQuery(params: Record<string, string>): string {
   const parts = Object.entries(params)
-    .filter(([, value]) => value !== "") // מדלגים על שדות ריקים
+    .filter(([, value]) => value !== "")
     .map(([key, value]) => `${key}=${encodeURIComponent(value)}`);
   return parts.length > 0 ? "?" + parts.join("&") : "";
 }

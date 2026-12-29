@@ -11,33 +11,25 @@ import {
 } from "@mui/material";
 import "../css/videoPlayer.css";
 
-// ה-props של הנגן
 interface VideoPlayerProps {
-  videoUrl: string; // הנתיב לסרטון, מתיקיית public. למשל "/videos/PhotoSorter.mp4"
-  title: string; // שם הפרויקט, מוצג בראש החלון ומוקרא לקוראי מסך
-  poster?: string; // תמונה מקדימה. לא חובה: בלעדיה מוצג פריים מהסרטון
+  videoUrl: string;
+  title: string;
+  poster?: string;
 }
 
-// נגן סרטון הדגמה.
-// המטרה: שהסרטון לא יתפוס מקום ולא ייטען עם הדף. בדף מוצגת רק תמונה קטנה עם כפתור,
-// והסרטון עצמו נפתח בחלון גדול רק כשלוחצים עליו.
 function VideoPlayer({ videoUrl, title, poster }: VideoPlayerProps) {
-  // האם החלון פתוח. useState גורם ל-React לצייר את הקומפוננטה מחדש בכל פעם שהערך משתנה
   const [open, setOpen] = useState<boolean>(false);
 
-  // פותחת את החלון. נקראת בלחיצה על התמונה המקדימה
   const handleOpen = () => {
     setOpen(true);
   };
 
-  // סוגרת את החלון. נקראת מכפתור ה-✕, מלחיצה מחוץ לחלון ומ-Esc
   const handleClose = () => {
     setOpen(false);
   };
 
   return (
     <>
-      {/* תמונה מקדימה של הסרטון עם כפתור ניגון. לחיצה פותחת את הנגן בחלון */}
       <ButtonBase
         className='videoPlayerTrigger'
         onClick={handleOpen}
@@ -45,8 +37,6 @@ function VideoPlayer({ videoUrl, title, poster }: VideoPlayerProps) {
         {poster ? (
           <Box component='img' src={poster} alt='' />
         ) : (
-          // בלי תמונה מקדימה: מציגים פריים מהשנייה הראשונה של הסרטון.
-          // preload='metadata' טוען רק את תחילת הקובץ, לא את כל הסרטון.
           <CardMedia
             component='video'
             src={`${videoUrl}#t=1`}
@@ -57,9 +47,12 @@ function VideoPlayer({ videoUrl, title, poster }: VideoPlayerProps) {
             aria-hidden='true'
           />
         )}
-        {/* כפתור הניגון בפינה התחתונה, כדי לא להסתיר את התמונה */}
         <Box component='span' className='videoPlayerAction'>
-          <Box component='span' className='videoPlayerPlay' aria-hidden='true' />
+          <Box
+            component='span'
+            className='videoPlayerPlay'
+            aria-hidden='true'
+          />
           צפייה בהדגמה
         </Box>
       </ButtonBase>
@@ -85,7 +78,6 @@ function VideoPlayer({ videoUrl, title, poster }: VideoPlayerProps) {
         </DialogTitle>
 
         <DialogContent className='videoDialogContent'>
-          {/* הסרטון נוצר רק כשהחלון פתוח. כך הוא לא נטען מראש, והסגירה עוצרת את הניגון כי האלמנט נמחק */}
           {open && (
             <CardMedia
               component='video'

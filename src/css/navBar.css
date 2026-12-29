@@ -13,10 +13,9 @@
   border-radius: 20px;
   background-color: rgb(255 255 255 / 0.08);
   color: #fff;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
 }
-/* הלוגו והשם הם קישור לדף הבית: בלי הצבע והקו התחתון של הדפדפן */
 #nameAndLogoBox {
   color: inherit;
   text-decoration: none;
@@ -24,6 +23,10 @@
   display: flex;
   gap: 10px;
   align-items: center;
+}
+#nameBox {
+  font-size: 17px;
+  font-weight: 800;
 }
 #logoBox img {
   display: block;
@@ -36,7 +39,6 @@
   gap: 6px 24px;
   align-items: center;
 }
-/* קישורי הניווט: בלי הצבע והקו התחתון של הדפדפן. העמוד הנוכחי מסומן בתכלת */
 #optionsBox a {
   color: inherit;
   text-decoration: none;
@@ -48,8 +50,6 @@
 #optionsBox a.active {
   color: var(--sky);
 }
-/* CODE הוא כפתור של MUI (קישור ל-GitHub), ו-MUI מוסיף לו ריפוד, משקל וצבע משלו.
-   כאן מבטלים אותם, כדי שייראה בדיוק כמו שאר הקישורים בנב-בר */
 #optionsBox .MuiButton-root {
   min-width: 0;
   padding: 0;
@@ -63,7 +63,6 @@
   color: var(--soft);
 }
 
-/* סלולרי: השם בשורה אחת ומתחתיו כל הקישורים בשורה */
 @media (max-width: 599px) {
   #navBarContainer {
     flex-direction: column;
@@ -71,16 +70,15 @@
     padding: 12px 14px;
   }
   #optionsBox {
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
     width: 100%;
-    font-size: clamp(11px, 3.4vw, 14px);
+    font-size: clamp(12px, 3.6vw, 14px);
     white-space: nowrap;
   }
 }
 
-/* טאבלט: רווחים קטנים יותר כדי שהכול יישאר בשורה אחת */
 @media (min-width: 600px) and (max-width: 960px) {
   #navBarContainer {
     font-size: 14px;
@@ -90,7 +88,6 @@
   }
 }
 
-/* האייקון הקטן ליד CODE, שמראה שזה קישור חיצוני */
 #optionsBox .navBarExternalIcon {
   margin-inline-start: 4px;
   font-size: 0.95em;

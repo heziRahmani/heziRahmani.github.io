@@ -7,22 +7,16 @@ import { pageTitles } from "../assets/Text";
 import { Project } from "../components/Project";
 import "../css/portfolio.css";
 
-// העמוד של פרויקט אחד, בכתובת /portfolio/<slug>.
-// המטרה: עמוד אחד שמתאים לכל הפרויקטים. הוא קורא את ה-slug מהכתובת, מוצא את הפרויקט ב-projects.ts
-// ומציג אותו עם הקומפוננטה Project. כך לא צריך ליצור עמוד חדש לכל פרויקט שמוסיפים.
 export default function ProjectPage() {
-  // useParams מחזיר את החלקים המשתנים בכתובת. השם slug מוגדר ב-App: path='/portfolio/:slug'
   const { slug } = useParams();
   const project = projects.find((item) => item.slug === slug);
 
-  // במעבר מהרשימה, הדפדפן נשאר באותו מקום בגלילה. כאן מחזירים לראש העמוד בכל פעם שה-slug משתנה
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
 
   return (
     <Box component='main' id='portfolioPage' dir='rtl' lang='he'>
-      {/* השם של העמוד בלשונית של הדפדפן. ב-React 19 אפשר לכתוב <title> בתוך קומפוננטה, ו-React מעביר אותו ל-head כאן: שם הפרויקט, או "הפרויקט לא נמצא" */}
       <title>
         {project
           ? project.title + pageTitles.projectSuffix
@@ -32,7 +26,6 @@ export default function ProjectPage() {
         חזרה לתיק העבודות
       </Link>
 
-      {/* אם אין פרויקט עם ה-slug הזה (למשל כתובת עם שגיאת כתיב), מסבירים מה קרה במקום להציג עמוד ריק */}
       {project ? (
         <Project project={project} />
       ) : (

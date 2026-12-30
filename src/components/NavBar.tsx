@@ -8,12 +8,6 @@ import { navBarText, siteCodeUrl } from "../assets/Text";
 export function NavBar() {
   return (
     <Box component='nav' id='navBarContainer' dir='rtl' lang='he'>
-      <Link to='/' id='nameAndLogoBox'>
-        <Box id='logoBox'>
-          <Box component='img' src='/logo-light.png' alt='' />
-        </Box>
-        <Box id='nameBox'>{navBarText.name}</Box>
-      </Link>
       <Box id='optionsBox'>
         <NavLink to='/' id='navBarOption1'>
           {navBarText.home}
@@ -36,6 +30,12 @@ export function NavBar() {
           {navBarText.connect}
         </NavLink>
       </Box>
+      <Link to='/' id='nameAndLogoBox'>
+        <Box id='nameBox'>{navBarText.name}</Box>
+        <Box id='logoBox'>
+          <Box component='img' src='/logo-light.png' alt='' />
+        </Box>
+      </Link>
     </Box>
   );
 }

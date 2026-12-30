@@ -21,7 +21,23 @@ export const homePageIntroductionHeb9: string =
   "במסגרת עבודתי פיתחתי מערכות ופיצ'רים מקצה לקצה עבור מערכת " +
   "CRM" +
   " בתחום הביטוח, המשרתת כ־15,000 משתמשים. בין היתר, הייתי אחראי על פיתוח מערכות חתימה דיגיטלית, ניהול מסמכים, התאמת נתונים ומילוי טפסים אוטומטי.";
+export const homePageIntroductionHeb10: string =
+  "פיתוח מערכות " +
+  "Backend" +
+  " ב־" +
+  "C#" +
+  " וב־" +
+  "ASP.NET" +
+  ", תוך יישום לוגיקה עסקית מורכבת ופיתוח שירותי " +
+  "REST API" +
+  ".";
 
+export const homePageIntroductionHeb11: string =
+  "תכנון וכתיבת שאילתות " +
+  "SQL" +
+  ", עבודה מול מסדי נתונים מסוג " +
+  "MySQL" +
+  " ושיפור ביצועים במערכות עתירות נתונים.";
 export const homePageTools = [
   { name: "C#", icon: csharpIcon },
   { name: "ASP.NET", icon: dotnetIcon },
@@ -287,7 +303,7 @@ export const contactPageText = {
     email: "שליחת מייל",
     phone: "חיוג ישיר",
     whatsapp: "שליחת הודעה ב-WhatsApp",
-    resume: "הורדת קורות חיים",
+    resume: "הורדת קורות חיים באנגלית",
     HebrewResume: "הורדת קורות חיים בעברית",
     github: "פרופיל GitHub",
     copyEmail: "העתקת כתובת המייל",

@@ -13,6 +13,8 @@ import {
   homePageIntroductionHeb7,
   homePageIntroductionHeb8,
   homePageIntroductionHeb9,
+  homePageIntroductionHeb10,
+  homePageIntroductionHeb11,
   homePageStats,
   pageTitles,
   profilePhoto,
@@ -56,6 +58,8 @@ function HomePage() {
                 {homePageIntroductionHeb7} {homePageIntroductionHeb8}
               </Box>
               <Box component='li'>{homePageIntroductionHeb9}</Box>
+              <Box component='li'>{homePageIntroductionHeb10}</Box>
+              <Box component='li'>{homePageIntroductionHeb11}</Box>
             </Box>
             <Typography variant='inherit'>
               {homePageIntroductionHeb4} <ToolIcons />

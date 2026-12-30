@@ -32,6 +32,7 @@
   display: block;
   width: auto;
   height: clamp(28px, 4.2svh, 40px);
+  margin-bottom: 10px;
 }
 #optionsBox {
   display: flex;
@@ -68,6 +69,9 @@
     flex-direction: column;
     gap: 10px;
     padding: 12px 14px;
+  }
+  #nameAndLogoBox {
+    order: -1;
   }
   #optionsBox {
     flex-wrap: wrap;
